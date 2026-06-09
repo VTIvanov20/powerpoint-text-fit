@@ -1,88 +1,212 @@
 <?xml version="1.0" encoding="UTF-8" standalone="yes"?>
-<OfficeApp xmlns="http://schemas.microsoft.com/office/appforoffice/1.1"
+<OfficeApp
+  xmlns="http://schemas.microsoft.com/office/appforoffice/1.1"
   xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
   xmlns:bt="http://schemas.microsoft.com/office/officeappbasictypes/1.0"
-  xmlns:ov="http://schemas.microsoft.com/office/taskpaneappversionoverrides" xsi:type="TaskPaneApp">
+  xmlns:ov="http://schemas.microsoft.com/office/taskpaneappversionoverrides"
+  xsi:type="TaskPaneApp">
+
   <Id>05c2e1c9-3e1d-406e-9a91-e9ac64854143</Id>
   <Version>1.0.0.0</Version>
   <ProviderName>Contoso</ProviderName>
   <DefaultLocale>en-US</DefaultLocale>
+
   <DisplayName DefaultValue="Contoso Task Pane Add-in"/>
   <Description DefaultValue="A template to get started."/>
+
   <IconUrl DefaultValue="https://localhost:3000/assets/icon-32.png"/>
   <HighResolutionIconUrl DefaultValue="https://localhost:3000/assets/icon-64.png"/>
   <SupportUrl DefaultValue="https://www.contoso.com/help"/>
+
   <AppDomains>
     <AppDomain>https://www.contoso.com</AppDomain>
   </AppDomains>
+
   <Hosts>
     <Host Name="Presentation"/>
   </Hosts>
+
   <DefaultSettings>
     <SourceLocation DefaultValue="https://localhost:3000/taskpane.html"/>
   </DefaultSettings>
+
   <Permissions>ReadWriteDocument</Permissions>
-  <VersionOverrides xmlns="http://schemas.microsoft.com/office/taskpaneappversionoverrides" xsi:type="VersionOverridesV1_0">
+
+  <VersionOverrides
+    xmlns="http://schemas.microsoft.com/office/taskpaneappversionoverrides"
+    xsi:type="VersionOverridesV1_0">
+
     <Hosts>
       <Host xsi:type="Presentation">
         <DesktopFormFactor>
+
           <GetStarted>
             <Title resid="GetStarted.Title"/>
             <Description resid="GetStarted.Description"/>
             <LearnMoreUrl resid="GetStarted.LearnMoreUrl"/>
           </GetStarted>
-          <FunctionFile resid="Commands.Url" />
+
+          <FunctionFile resid="Commands.Url"/>
+
           <ExtensionPoint xsi:type="PrimaryCommandSurface">
             <OfficeTab id="TabHome">
-              <Group id="CommandsGroup">
-                <Label resid="CommandsGroup.Label" />
+              <Group id="SmartTextFit.Group">
+
+                <Label resid="SmartTextFit.GroupLabel"/>
+
+                <!-- A Group icon is required before its Control elements. -->
                 <Icon>
-                  <bt:Image size="16" resid="Icon.16x16" />
-                  <bt:Image size="32" resid="Icon.32x32" />
-                  <bt:Image size="80" resid="Icon.80x80" />
+                  <bt:Image size="16" resid="Icon.16x16"/>
+                  <bt:Image size="32" resid="Icon.32x32"/>
+                  <bt:Image size="80" resid="Icon.80x80"/>
                 </Icon>
-                <Control xsi:type="Button" id="TaskpaneButton">
-                  <Label resid="TaskpaneButton.Label" />
+
+                <Control xsi:type="Button" id="SmartTextFit.OpenTaskpane">
+                  <Label resid="SmartTextFit.OpenTaskpaneLabel"/>
+
                   <Supertip>
-                    <Title resid="TaskpaneButton.Label" />
-                    <Description resid="TaskpaneButton.Tooltip" />
+                    <Title resid="SmartTextFit.OpenTaskpaneLabel"/>
+                    <Description resid="SmartTextFit.OpenTaskpaneDesc"/>
                   </Supertip>
+
                   <Icon>
-                    <bt:Image size="16" resid="Icon.16x16" />
-                    <bt:Image size="32" resid="Icon.32x32" />
-                    <bt:Image size="80" resid="Icon.80x80" />
+                    <bt:Image size="16" resid="Icon.16x16"/>
+                    <bt:Image size="32" resid="Icon.32x32"/>
+                    <bt:Image size="80" resid="Icon.80x80"/>
                   </Icon>
+
                   <Action xsi:type="ShowTaskpane">
-                    <TaskpaneId>ButtonId1</TaskpaneId>
-                    <SourceLocation resid="Taskpane.Url" />
+                    <TaskpaneId>SmartTextFit.Taskpane</TaskpaneId>
+                    <SourceLocation resid="Taskpane.Url"/>
                   </Action>
                 </Control>
+
+                <Control xsi:type="Button" id="SmartTextFit.FitWidth">
+                  <Label resid="SmartTextFit.FitWidthLabel"/>
+                  <Supertip>
+                    <Title resid="SmartTextFit.FitWidthLabel"/>
+                    <Description resid="SmartTextFit.FitWidthDescription"/>
+                  </Supertip>
+                  <Icon>
+                    <bt:Image size="16" resid="Icon.16x16"/>
+                    <bt:Image size="32" resid="Icon.32x32"/>
+                    <bt:Image size="80" resid="Icon.80x80"/>
+                  </Icon>
+                  <Action xsi:type="ExecuteFunction">
+                    <FunctionName>fitWidthCommand</FunctionName>
+                  </Action>
+                </Control>
+
+                <Control xsi:type="Button" id="SmartTextFit.FitHeight">
+                  <Label resid="SmartTextFit.FitHeightLabel"/>
+                  <Supertip>
+                    <Title resid="SmartTextFit.FitHeightLabel"/>
+                    <Description resid="SmartTextFit.FitHeightDesc"/>
+                  </Supertip>
+                  <Icon>
+                    <bt:Image size="16" resid="Icon.16x16"/>
+                    <bt:Image size="32" resid="Icon.32x32"/>
+                    <bt:Image size="80" resid="Icon.80x80"/>
+                  </Icon>
+                  <Action xsi:type="ExecuteFunction">
+                    <FunctionName>fitHeightCommand</FunctionName>
+                  </Action>
+                </Control>
+
+                <Control xsi:type="Button" id="SmartTextFit.FitBoth">
+                  <Label resid="SmartTextFit.FitBothLabel"/>
+                  <Supertip>
+                    <Title resid="SmartTextFit.FitBothLabel"/>
+                    <Description resid="SmartTextFit.FitBothDescription"/>
+                  </Supertip>
+                  <Icon>
+                    <bt:Image size="16" resid="Icon.16x16"/>
+                    <bt:Image size="32" resid="Icon.32x32"/>
+                    <bt:Image size="80" resid="Icon.80x80"/>
+                  </Icon>
+                  <Action xsi:type="ExecuteFunction">
+                    <FunctionName>fitBothCommand</FunctionName>
+                  </Action>
+                </Control>
+
               </Group>
             </OfficeTab>
           </ExtensionPoint>
+
         </DesktopFormFactor>
       </Host>
     </Hosts>
+
     <Resources>
       <bt:Images>
-        <bt:Image id="Icon.16x16" DefaultValue="https://localhost:3000/assets/icon-16.png"/>
-        <bt:Image id="Icon.32x32" DefaultValue="https://localhost:3000/assets/icon-32.png"/>
-        <bt:Image id="Icon.80x80" DefaultValue="https://localhost:3000/assets/icon-80.png"/>
+        <bt:Image
+          id="Icon.16x16"
+          DefaultValue="https://localhost:3000/assets/icon-16.png"/>
+        <bt:Image
+          id="Icon.32x32"
+          DefaultValue="https://localhost:3000/assets/icon-32.png"/>
+        <bt:Image
+          id="Icon.80x80"
+          DefaultValue="https://localhost:3000/assets/icon-80.png"/>
       </bt:Images>
+
       <bt:Urls>
-        <bt:Url id="GetStarted.LearnMoreUrl" DefaultValue="https://go.microsoft.com/fwlink/?LinkId=276812" />
-        <bt:Url id="Commands.Url" DefaultValue="https://localhost:3000/commands.html" />
-        <bt:Url id="Taskpane.Url" DefaultValue="https://localhost:3000/taskpane.html" />
+        <bt:Url
+          id="GetStarted.LearnMoreUrl"
+          DefaultValue="https://go.microsoft.com/fwlink/?LinkId=276812"/>
+        <bt:Url
+          id="Commands.Url"
+          DefaultValue="https://localhost:3000/commands.html"/>
+        <bt:Url
+          id="Taskpane.Url"
+          DefaultValue="https://localhost:3000/taskpane.html"/>
       </bt:Urls>
+
       <bt:ShortStrings>
-        <bt:String id="GetStarted.Title" DefaultValue="Get started with your sample add-in!" />
-        <bt:String id="CommandsGroup.Label" DefaultValue="Commands Group" />
-        <bt:String id="TaskpaneButton.Label" DefaultValue="Show Task Pane" />
+        <!-- Required by the GetStarted block. -->
+        <bt:String
+          id="SmartTextFit.OpenTaskpaneLabel"
+          DefaultValue="Open Smart Text Fit" />
+        <bt:String
+          id="GetStarted.Title"
+          DefaultValue="Get started with Smart Text Fit!"/>
+        <bt:String
+          id="SmartTextFit.GroupLabel"
+          DefaultValue="Text Fit"/>
+        <bt:String
+          id="SmartTextFit.FitWidthLabel"
+          DefaultValue="Fit Width"/>
+        <bt:String
+          id="SmartTextFit.FitHeightLabel"
+          DefaultValue="Fit Height"/>
+        <bt:String
+          id="SmartTextFit.FitBothLabel"
+          DefaultValue="Fit Both"/>
       </bt:ShortStrings>
+
       <bt:LongStrings>
-        <bt:String id="GetStarted.Description" DefaultValue="Your sample add-in loaded successfully. Go to the HOME tab and click the 'Show Task Pane' button to get started." />
-        <bt:String id="TaskpaneButton.Tooltip" DefaultValue="Click to Show a Taskpane" />
+        <!-- Required by the GetStarted block. -->
+        <bt:String
+          id="SmartTextFit.OpenTaskpaneDesc"
+          DefaultValue="Open the Smart Text Fit task pane." />
+        <bt:String
+          id="GetStarted.Description"
+          DefaultValue="Use the commands on the Home tab to resize selected text boxes."/>
+
+        <bt:String
+          id="SmartTextFit.FitWidthDescription"
+          DefaultValue="Fit the selected text boxes to their text width."/>
+
+        <!-- Shortened resource ID: maximum length is 32 characters. -->
+        <bt:String
+          id="SmartTextFit.FitHeightDesc"
+          DefaultValue="Fit the selected text boxes to their wrapped text height."/>
+
+        <bt:String
+          id="SmartTextFit.FitBothDescription"
+          DefaultValue="Fit both dimensions of the selected text boxes."/>
       </bt:LongStrings>
     </Resources>
+
   </VersionOverrides>
 </OfficeApp>

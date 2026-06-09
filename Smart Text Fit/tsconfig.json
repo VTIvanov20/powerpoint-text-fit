@@ -1,37 +1,46 @@
 {
   "compilerOptions": {
-    "allowUnusedLabels": false,
-    "emitDecoratorMetadata": true,
+    "target": "ES2017",
+    "lib": [
+      "ES2017",
+      "DOM"
+    ],
+
+    "module": "ESNext",
+    "moduleResolution": "Bundler",
+
+    "jsx": "react-jsx",
+
+    "rootDir": "./src",
+    "outDir": "./dist",
+
+    "types": [
+      "office-js"
+    ],
+
     "esModuleInterop": true,
-    "experimentalDecorators": true,
     "forceConsistentCasingInFileNames": true,
-    "jsx": "react",
-    "module": "ES2020",
-    "moduleResolution": "node",
+
+    "strict": true,
     "noImplicitReturns": true,
     "noUnusedParameters": true,
-    "outDir": "dist",
-    "removeComments": false,
+
     "sourceMap": true,
-    "target": "es5",
-    "lib": [
-      "es7",
-      "dom"
-    ],
+    "removeComments": false,
     "pretty": true,
-    "typeRoots": [
-      "node_modules/@types"
-    ]
+
+    "experimentalDecorators": true,
+    "emitDecoratorMetadata": true,
+    "allowUnusedLabels": false,
+    "skipLibCheck": true
   },
-  "exclude": [
-    "node_modules"
+  "include": [
+    "src/**/*.ts",
+    "src/**/*.tsx"
   ],
-  "compileOnSave": false,
-  "buildOnSave": false,
-  "ts-node": { 
-    "compilerOptions": {
-      "module": "commonjs"
-    },
-    "files": true 
-  }
+  "exclude": [
+    "node_modules",
+    "dist"
+  ],
+  "compileOnSave": false
 }
