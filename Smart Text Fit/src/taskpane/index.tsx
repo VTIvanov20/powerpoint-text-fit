@@ -1,27 +1,23 @@
 import * as React from "react";
 import { createRoot } from "react-dom/client";
+import {
+  FluentProvider,
+  webLightTheme,
+} from "@fluentui/react-components";
+
 import App from "./components/App";
-import { FluentProvider, webLightTheme } from "@fluentui/react-components";
+import "./taskpane.css";
 
-/* global document, Office, module, require, HTMLElement */
-
-const title = "Contoso Task Pane Add-in";
-
-const rootElement: HTMLElement | null = document.getElementById("container");
-const root = rootElement ? createRoot(rootElement) : undefined;
-
-/* Render application after Office initializes */
 Office.onReady(() => {
-  root?.render(
+  const container = document.getElementById("container");
+
+  if (!container) {
+    throw new Error("Could not find #container.");
+  }
+
+  createRoot(container).render(
     <FluentProvider theme={webLightTheme}>
-      <App title={title} />
+      <App />
     </FluentProvider>
   );
 });
-
-if ((module as any).hot) {
-  (module as any).hot.accept("./components/App", () => {
-    const NextApp = require("./components/App").default;
-    root?.render(NextApp);
-  });
-}

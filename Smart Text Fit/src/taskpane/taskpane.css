@@ -1,0 +1,33 @@
+html, 
+body, 
+#container {
+    min-height: 100%;
+    margin: 0;
+}
+
+body {
+    font-family:
+        -apple-system,
+        BlinkMacSystemFont,
+        "Segoe UI",
+        sans-serif;
+}
+
+.app {
+    display: grid;
+    gap: 20px;
+    box-sizing: border-box;
+    padding: 20px;
+}
+
+.buttonGroup {
+    display: grid;
+    gap: 8px;
+}
+
+.status {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    min-height: 24px;
+}
